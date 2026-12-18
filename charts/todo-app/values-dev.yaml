@@ -3,4 +3,4 @@ environment: dev
 
 image:
   repository: asia-northeast3-docker.pkg.dev/project-7f97fa35-dbbb-448f-a23/kimwooseok-repo/todo-gemini-agent-final
-  tag: "final-20211678@sha256:0359b95186e56525b2ee4506c6969c36a2ede4435080c988ab02586a52105b3d"   # Digest 고정 (<태그>@sha256:...)
+  tag: "d6e05fdd300ae350b14ae1f879fd8257a4abfbe4@sha256:d78f871f70fcddd3e34b8db60aa9649732228ea2ad0e7ed3640dbc381fdeb06c"   # 문제 5-2 secure-build-publish(Run 50214911051) 가 AR 에 push 한 digest
