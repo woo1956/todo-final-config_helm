@@ -11,9 +11,15 @@ Kustomize 시절과 똑같이 name 하나만 둔다. 여기에 라벨을 추가�
 app.kubernetes.io/name: {{ include "todo-app.fullname" . }}
 {{- end -}}
 
+{{/* 학번 라벨 (모든 리소스 · Pod 템플릿 공통, 20211678) */}}
+{{- define "todo-app.studentLabel" -}}
+student-id: {{ required "studentId 를 values.yaml 에 지정하세요" .Values.studentId | toString | quote }}
+{{- end -}}
+
 {{/* 메타데이터 라벨 (selector 에는 넣지 않음) */}}
 {{- define "todo-app.labels" -}}
 {{ include "todo-app.selectorLabels" . }}
+{{ include "todo-app.studentLabel" . }}
 {{- with .Values.environment }}
 app.kubernetes.io/environment: {{ . }}
 {{- end }}
